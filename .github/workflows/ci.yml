@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+# Keep manual (`workflow_dispatch`) so `main` pushes are not flagged red while Actions billing is locked.
 name: CI
 
 on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
