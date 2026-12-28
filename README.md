@@ -11,7 +11,7 @@
 
 ---
 
-## Plain-English Overview (`128 + 12`)
+## Overview (`128 + 12`)
 
 Frozen pixel-wise Earth foundation models such as `TESSERA v2.0` (`2B-S` and `2B-L`) give every `10 m` pixel `128` ready-to-use numbers compressed from Sentinel-2 optical and Sentinel-1 C-band (`5.55 cm`) radar. `nisar-tessera-sdk` leaves all `128` frozen host numbers completely untouched and appends `12` deterministic `2026` NASA-ISRO `NISAR` L-band (`24.2 cm`) radar summary numbers (`NISAR_Stats_12D`: `128 + 12 = 140` channels) at the integer-snapped `10 m` UTM tile boundary—without backbone retraining, without GPUs, and without downloading `30–50 GB` raw HDF5 granules.
 
