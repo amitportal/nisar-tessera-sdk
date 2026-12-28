@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Generate Publication-Grade Vector PDF & 300-DPI PNG Figures for the NISAR-TESSERA ATBD Companion Paper.
+"""Generate Publication-Grade Vector PDF & 300-DPI PNG Technical Figures for nisar-tessera-sdk.
 
 All quantitative values are read directly from `datasets/v0.4.0/eartharxiv_validation_report.json`
 and `models/v0.4.0/nisar_sidecar_v040.safetensors` with zero hardcoded drift.
@@ -27,7 +27,7 @@ if str(REPO_ROOT / "src") not in sys.path:
 
 from nisar_tessera.sidecar import SIDECAR_MATRYOSHKA_DIMS, NisarSidecarEncoder, quantize_sidecar_int8_roundtrip
 
-FIG_DIR = REPO_ROOT / "paper" / "eartharxiv" / "figures"
+FIG_DIR = REPO_ROOT / "figures"
 REPORT_PATH = REPO_ROOT / "datasets" / "v0.4.0" / "eartharxiv_validation_report.json"
 
 plt.rcParams.update({
