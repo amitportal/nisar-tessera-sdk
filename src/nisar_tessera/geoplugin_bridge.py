@@ -148,7 +148,9 @@ def build_nisar_stats12_geoplugin_manifest(
             "NASA-ISRO NISAR L2_GUNW (repeat-pass 12-36 day interferometric coherence)",
         ],
         "host_compatibility": "TESSERA v2.0 (2B-S / 2B-L) 10 m UTM tile boundary",
+        "companion_atbd_doi": "https://doi.org/10.31223/X51N89",
         "parent_benchmark_doi": "https://doi.org/10.31223/X5FV7Q",
+        "zenodo_dataset_doi": "https://doi.org/10.5281/zenodo.25704963",
         "specification_repo": "https://github.com/amitportal/geoplugin",
     }
     if source_provenance:

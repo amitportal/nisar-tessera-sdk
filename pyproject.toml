@@ -68,6 +68,7 @@ dev = [
 [project.urls]
 Homepage = "https://github.com/amitportal/nisar-tessera-sdk"
 Repository = "https://github.com/amitportal/nisar-tessera-sdk"
+CompanionATBD = "https://doi.org/10.31223/X51N89"
 ZenodoDataset = "https://doi.org/10.5281/zenodo.25704963"
 ParentBenchmark = "https://doi.org/10.31223/X5FV7Q"
 GeoPluginFramework = "https://github.com/amitportal/geoplugin"

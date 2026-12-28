@@ -5,7 +5,8 @@
 - **License:** `AGPL-3.0-or-later` (upstream NASA, ESA, NOAA, Radiant Earth, and EC JRC datasets retain their original open public licenses)
 - **SDK & Replay Code:** `https://github.com/amitportal/nisar-tessera-sdk`
 - **Zenodo Dataset Archive DOI:** `https://doi.org/10.5281/zenodo.25704963` (`10.5281/zenodo.25704963`)
-- **Parent 120-Site Benchmark Preprint:** `https://doi.org/10.31223/X5FV7Q`
+- **Companion ATBD & Level-3 COG Preprint (EarthArXiv, `CC BY 4.0`):** `https://doi.org/10.31223/X51N89` (`10.31223/X51N89`)
+- **Parent 120-Site Benchmark Preprint (EarthArXiv, `CC BY 4.0`):** `https://doi.org/10.31223/X5FV7Q` (`10.31223/X5FV7Q`)
 - **GeoPlugin Framework & Live Explorer:** `https://github.com/amitportal/geoplugin` · `https://amitportal.github.io/geoplugin-explorer`
 - **Locked Summary Report:** `datasets/v0.4.0/eartharxiv_validation_report.json`
 

@@ -3,7 +3,8 @@
 - **Model Release:** `v0.4.0` (`schema_version = 0.4.0-nisar-sidecar-v3`)
 - **Author:** Amit Kumar (`k.a.m.i.t@protonmail.com`, ORCID `0009-0002-7329-5412`, Independent Researcher)
 - **License:** `AGPL-3.0-or-later`
-- **Parent 120-Site Benchmark Preprint:** `https://doi.org/10.31223/X5FV7Q`
+- **Companion ATBD & Level-3 COG Preprint (EarthArXiv, `CC BY 4.0`):** `https://doi.org/10.31223/X51N89` (`10.31223/X51N89`)
+- **Parent 120-Site Benchmark Preprint (EarthArXiv, `CC BY 4.0`):** `https://doi.org/10.31223/X5FV7Q` (`10.31223/X5FV7Q`)
 - **Zenodo 48-Site Archive & Weights DOI:** `https://doi.org/10.5281/zenodo.25704963` (`10.5281/zenodo.25704963`)
 - **Artifacts:** `models/v0.4.0/nisar_sidecar_v040.safetensors`, `models/v0.4.0/nisar_sidecar_v040_config.json`, `models/v0.4.0/ablation_and_validation_metrics.json`, `models/v0.4.0/ssl_checkpoint_provenance_receipt.json`
 

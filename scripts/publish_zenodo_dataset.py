@@ -222,7 +222,9 @@ def build_zenodo_metadata() -> dict[str, Any]:
                 "144 strict-2026 L2_GUNW pairs, NASA GEDI L4A V3, ESA WorldCover 2021 v200, EC JRC GSW v1.5 "
                 "1984-2024, and AgriFieldNet India) and 12 CONUS NOAA USCRN 5 cm soil-moisture stations "
                 "(164 unfrozen exact-UTC overpasses with same-frame 200 m NISAR L3_SME2 and Sentinel-1 RTC).</p>"
-                "<p>Companion SDK and reproducibility scripts: "
+                "<p>Companion ATBD &amp; Level-3 COG preprint (EarthArXiv, CC BY 4.0): "
+                "<a href=\"https://doi.org/10.31223/X51N89\">https://doi.org/10.31223/X51N89</a>. "
+                "Companion SDK and reproducibility scripts: "
                 "<a href=\"https://github.com/amitportal/nisar-tessera-sdk\">https://github.com/amitportal/nisar-tessera-sdk</a> "
                 "(AGPL-3.0-or-later). Parent 120-site benchmark preprint: "
                 "<a href=\"https://doi.org/10.31223/X5FV7Q\">https://doi.org/10.31223/X5FV7Q</a>.</p>"
@@ -249,6 +251,12 @@ def build_zenodo_metadata() -> dict[str, Any]:
                 "Earth foundation models",
             ],
             "related_identifiers": [
+                {
+                    "identifier": "10.31223/X51N89",
+                    "relation": "isSupplementTo",
+                    "scheme": "doi",
+                    "resource_type": "publication-preprint",
+                },
                 {
                     "identifier": "10.31223/X5FV7Q",
                     "relation": "isSupplementTo",
@@ -301,13 +309,18 @@ def main() -> int:
     ap.add_argument("--sandbox", action="store_true", help="Use sandbox.zenodo.org instead of production zenodo.org.")
     ap.add_argument("--stage-draft", action="store_true", help="Create/update unpublished draft deposition and reserve DOI (default if --publish not set).")
     ap.add_argument("--publish", action="store_true", help="Permanently publish the staged draft deposition and mint DOI.")
+    ap.add_argument("--update-published-metadata", action="store_true", help="Unlock published deposition metadata (actions/edit), PUT updated metadata without altering files or DOI, and republish.")
     ap.add_argument("--confirm-permanent-doi", action="store_true", help="Required safety confirmation flag for --publish.")
     args = ap.parse_args()
 
-    staged_files, bundle_info = build_staging_bundle(
-        args.source_campaign_dir, args.staging_dir, force_repack=args.force_repack
-    )
     meta_payload = build_zenodo_metadata()
+    if args.update_published_metadata:
+        staged_files: list[Path] = []
+        bundle_info: dict[str, Any] = {}
+    else:
+        staged_files, bundle_info = build_staging_bundle(
+            args.source_campaign_dir, args.staging_dir, force_repack=args.force_repack
+        )
 
     if args.dry_run:
         print(
@@ -355,7 +368,37 @@ def main() -> int:
         dep_id = int(dep["id"])
         submitted = bool(dep.get("submitted", False))
 
-        if not submitted:
+        if args.update_published_metadata:
+            if not submitted:
+                raise RuntimeError(f"Deposition {dep_id} is not published yet; use --stage-draft or --publish instead.")
+            if dep.get("state") != "inprogress":
+                dep = _zenodo_request(
+                    sess,
+                    "POST",
+                    f"{base_url}/deposit/depositions/{dep_id}/actions/edit",
+                    timeout=30,
+                ).json()
+            meta_edit = json.loads(json.dumps(meta_payload))
+            meta_edit["metadata"].pop("prereserve_doi", None)
+            dep = _zenodo_request(
+                sess,
+                "PUT",
+                f"{base_url}/deposit/depositions/{dep_id}",
+                json=meta_edit,
+                timeout=30,
+            ).json()
+            dep = _zenodo_request(
+                sess,
+                "POST",
+                f"{base_url}/deposit/depositions/{dep_id}/actions/publish",
+                timeout=60,
+            ).json()
+            submitted = bool(dep.get("submitted", True))
+            uploaded_summary = [
+                {"filename": str(f["filename"]), "status": "published_metadata_updated", "md5": str(f.get("checksum", ""))}
+                for f in (dep.get("files") or [])
+            ]
+        elif not submitted:
             # Update metadata first (reserves DOI if prereserve_doi=True)
             r_meta = _zenodo_request(
                 sess,

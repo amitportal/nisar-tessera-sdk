@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "nisar-tessera-sdk: Byte-Range NASA-ISRO NISAR L-Band SAR Streaming SDK, Zero-Training NISAR_Stats_12D + .geoplugin.json Producer, and NISAR_Sidecar_32D Encoder"
-message: "If you use this SDK, pretrained weights, or 48-site benchmark archive, please cite this software alongside the parent 120-site benchmark preprint (10.31223/X5FV7Q)."
+message: "If you use this SDK, pretrained weights, or 48-site benchmark archive, please cite the companion ATBD & SDK preprint (10.31223/X51N89), the parent 120-site benchmark preprint (10.31223/X5FV7Q), and the Zenodo archive (10.5281/zenodo.25704963)."
 type: software
 authors:
   - family-names: Kumar
@@ -14,6 +14,9 @@ license: AGPL-3.0-or-later
 repository-code: "https://github.com/amitportal/nisar-tessera-sdk"
 identifiers:
   - type: doi
+    value: "10.31223/X51N89"
+    description: "EarthArXiv companion ATBD, open Python SDK, and seasonal Level-3 GeoTIFF specification preprint"
+  - type: doi
     value: "10.5281/zenodo.25704963"
     description: "Zenodo 48-site processed shards and pretrained NISAR_Sidecar_32D archive (v0.4.0)"
 keywords:
@@ -26,6 +29,19 @@ keywords:
   - soil-moisture
   - gedi-biomass
   - monsoon-remote-sensing
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Kumar
+      given-names: Amit
+      orcid: "https://orcid.org/0009-0002-7329-5412"
+  title: "Streaming NISAR L-Band Radar onto Frozen 10 m TESSERA v2.0 Embeddings: Algorithm Theoretical Basis, Open Python SDK, and Seasonal Level-3 GeoTIFF Specification"
+  year: 2026
+  month: 12
+  doi: "10.31223/X51N89"
+  url: "https://doi.org/10.31223/X51N89"
+  publisher:
+    name: "EarthArXiv"
 references:
   - type: article
     authors:
