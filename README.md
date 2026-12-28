@@ -1,6 +1,6 @@
 # `nisar-tessera-sdk` (`v0.4.0`)
 
-[![CI](https://github.com/amitportal/nisar-tessera-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/amitportal/nisar-tessera-sdk/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](pyproject.toml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25704963-1682d4.svg)](https://doi.org/10.5281/zenodo.25704963)
 [![Parent Benchmark: EarthArXiv](https://img.shields.io/badge/EarthArXiv-10.31223%2FX5FV7Q-2a5b8c.svg)](https://doi.org/10.31223/X5FV7Q)
