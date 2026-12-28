@@ -5,7 +5,7 @@
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25704963-1682d4.svg)](https://doi.org/10.5281/zenodo.25704963)
 [![Parent Benchmark: EarthArXiv](https://img.shields.io/badge/EarthArXiv-10.31223%2FX5FV7Q-2a5b8c.svg)](https://doi.org/10.31223/X5FV7Q)
 
-**Standalone Open-Source Python SDK, Byte-Range NASA-ISRO NISAR HDF5 Streamer, Zero-Training `NISAR_Stats_12D` + `.geoplugin.json` Producer, and Pretrained `NISAR_Sidecar_32D` Encoder for Frozen `10 m` `TESSERA v2.0` Embeddings**
+**Standalone Open-Source Python SDK, Byte-Range NASA-ISRO NISAR HDF5 Streamer, Deterministic `NISAR_Stats_12D` + `.geoplugin.json` Producer, and Pretrained `NISAR_Sidecar_32D` Encoder for Frozen `10 m` `TESSERA v2.0` Embeddings**
 
 - **Author:** Amit Kumar (`k.a.m.i.t@protonmail.com`, ORCID [`0009-0002-7329-5412`](https://orcid.org/0009-0002-7329-5412), Independent Researcher)
 - **License:** `AGPL-3.0-or-later` (see [LICENSE](LICENSE))
@@ -22,7 +22,7 @@
 
 Frozen pixel-wise Earth foundation models such as `TESSERA v2.0` (`2B-S` and `2B-L`) give every `10 m` pixel `128` ready-to-use numbers compressed from Sentinel-2 optical and Sentinel-1 C-band (`5.55 cm`) radar. `nisar-tessera-sdk` leaves all `128` frozen host numbers completely untouched and appends `12` deterministic NASA-ISRO `NISAR` L-band (`24.2 cm`) radar summary numbers (`NISAR_Stats_12D`: `128 + 12 = 140` channels) at the integer-snapped `10 m` UTM tile boundary—without backbone retraining, without GPUs, and without downloading `30–50 GB` raw HDF5 granules.
 
-All `10` primary single-sensor hypothesis tests (`H1`: `0/6` confirmed; `H2`: `1/4` confirmed, showing zero-training `NISAR_Stats_12D` beats the `752,545`-parameter `NISAR_Sidecar_32D` neural encoder on CONUS `NOAA USCRN` `5 cm` soil moisture, `0.1061` vs `0.1319 m^3/m^3` mean station RMSE, `11/12` stations, `p_holm = 0.00391`) are published in `Kumar (2026), EarthArXiv 10.31223/X5FV7Q`. This repository provides the clean runnable SDK, `.geoplugin.json` producer bridge, Zenodo offline-replay archive tooling, technical figures (`figures/`), and pretrained `nisar_sidecar_v040.safetensors` weights (`34 B/px` `int8 + fp16` at `0.999987` cosine) accompanying our EarthArXiv companion preprint (*Streaming NISAR L-Band Radar onto Frozen 10 m TESSERA v2.0 Embeddings: Algorithm Theoretical Basis, Open Python SDK, and Seasonal Level-3 GeoTIFF Specification*).
+All `10` primary single-sensor hypothesis tests (`H1`: `0/6` confirmed; `H2`: `1/4` confirmed, showing deterministic `NISAR_Stats_12D` beats the `752,545`-parameter `NISAR_Sidecar_32D` neural encoder on CONUS `NOAA USCRN` `5 cm` soil moisture, `0.1061` vs `0.1319 m^3/m^3` mean station RMSE, `11/12` stations, `p_holm = 0.00391`) are published in `Kumar (2026), EarthArXiv 10.31223/X5FV7Q`. This repository provides the clean runnable SDK, `.geoplugin.json` producer bridge, Zenodo offline-replay archive tooling, technical figures (`figures/`), and pretrained `nisar_sidecar_v040.safetensors` weights (`34 B/px` `int8 + fp16` at `0.999987` cosine) accompanying our EarthArXiv companion preprint (*Streaming NISAR L-Band Radar onto Frozen 10 m TESSERA v2.0 Embeddings: Algorithm Theoretical Basis, Open Python SDK, and Seasonal Level-3 GeoTIFF Specification*).
 
 ---
 
@@ -33,7 +33,7 @@ All `10` primary single-sensor hypothesis tests (`H1`: `0/6` confirmed; `H2`: `1
 pip install -e ".[dev,remote]"
 ```
 
-### 2. Run Offline Unit Tests & Standalone Lineage Verifier (Zero Network, Zero NASA Account)
+### 2. Run Offline Unit Tests & Standalone Lineage Verifier (No NASA Earthdata Account Required)
 ```bash
 pytest -q tests/
 python scripts/verify_nisar_sdk_reproducibility.py
