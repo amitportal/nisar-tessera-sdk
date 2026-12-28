@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "nisar-tessera-sdk: Byte-Range 2026 NASA-ISRO NISAR L-Band SAR Streaming SDK, Zero-Training NISAR_Stats_12D + .geoplugin.json Producer, and NISAR_Sidecar_32D Encoder"
+title: "nisar-tessera-sdk: Byte-Range NASA-ISRO NISAR L-Band SAR Streaming SDK, Zero-Training NISAR_Stats_12D + .geoplugin.json Producer, and NISAR_Sidecar_32D Encoder"
 message: "If you use this SDK, pretrained weights, or 48-site benchmark archive, please cite this software alongside the parent 120-site benchmark preprint (10.31223/X5FV7Q)."
 type: software
 authors:

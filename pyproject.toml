@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 [project]
 name = "nisar-tessera-sdk"
 version = "0.4.0"
-description = "Open-source Python SDK, byte-range 2026 NASA-ISRO NISAR HDF5 chunk streamer, zero-training NISAR_Stats_12D + .geoplugin.json producer, and NISAR_Sidecar_32D encoder for frozen 10 m TESSERA v2.0 embeddings."
+description = "Open-source Python SDK, byte-range NASA-ISRO NISAR HDF5 chunk streamer, zero-training NISAR_Stats_12D + .geoplugin.json producer, and NISAR_Sidecar_32D encoder for frozen 10 m TESSERA v2.0 embeddings."
 readme = "README.md"
 license = { text = "AGPL-3.0-or-later" }
 requires-python = ">=3.11"
@@ -60,7 +60,6 @@ remote = [
 ]
 research = [
   "matplotlib>=3.9.0",
-  "typst>=0.13.0",
 ]
 dev = [
   "pytest>=8.2.0",
@@ -79,6 +78,20 @@ nisar-tessera = "nisar_tessera.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nisar_tessera"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/nisar_tessera/**",
+  "tests/**",
+  "LICENSE",
+  "README.md",
+  "VERSION",
+  "CITATION.cff",
+  "DATASET_CARD.md",
+  "MODEL_CARD.md",
+  "CHANGELOG.md",
+  "pyproject.toml",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
