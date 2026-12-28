@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nisar-tessera-sdk"
+version = "0.4.0"
+description = "Open-source Python SDK, byte-range 2026 NASA-ISRO NISAR HDF5 chunk streamer, zero-training NISAR_Stats_12D + .geoplugin.json producer, and NISAR_Sidecar_32D encoder for frozen 10 m TESSERA v2.0 embeddings."
+readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Amit Kumar", email = "k.a.m.i.t@protonmail.com" },
+]
+keywords = [
+  "nisar",
+  "tessera",
+  "geotessera",
+  "geoplugin",
+  "sar",
+  "l-band",
+  "s-band",
+  "interferometric-coherence",
+  "soil-moisture",
+  "foundation-model",
+  "remote-sensing",
+  "hdf5",
+  "cog",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+  "numpy>=1.26.0",
+  "scipy>=1.12.0",
+  "torch>=2.3.0",
+  "safetensors>=0.4.3",
+  "rasterio>=1.3.10",
+  "h5py>=3.11.0",
+  "pyproj>=3.6.1",
+  "shapely>=2.0.4",
+  "scikit-learn>=1.4.2",
+  "threadpoolctl>=3.4.0",
+  "pillow>=10.3.0",
+  "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+remote = [
+  "fsspec>=2024.5.0",
+  "aiohttp>=3.9.5",
+]
+research = [
+  "matplotlib>=3.9.0",
+  "typst>=0.13.0",
+]
+dev = [
+  "pytest>=8.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/amitportal/nisar-tessera-sdk"
+Repository = "https://github.com/amitportal/nisar-tessera-sdk"
+ZenodoDataset = "https://doi.org/10.5281/zenodo.25704963"
+ParentBenchmark = "https://doi.org/10.31223/X5FV7Q"
+GeoPluginFramework = "https://github.com/amitportal/geoplugin"
+Explorer = "https://amitportal.github.io/geoplugin-explorer"
+
+[project.scripts]
+nisar-tessera = "nisar_tessera.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nisar_tessera"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

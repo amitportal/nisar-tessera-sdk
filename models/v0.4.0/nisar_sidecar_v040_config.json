@@ -1,0 +1,18 @@
+{
+  "d_model": 128,
+  "dropout": 0.05,
+  "embedding_dim": 32,
+  "ffn_dim": 256,
+  "gcov_pass_dim": 7,
+  "gunw_feat_dim": 4,
+  "matryoshka_dims": [
+    8,
+    16,
+    32
+  ],
+  "n_heads": 4,
+  "n_inducing": 6,
+  "n_latent_layers": 3,
+  "trainable_parameters": 752545,
+  "version": "0.4.0"
+}

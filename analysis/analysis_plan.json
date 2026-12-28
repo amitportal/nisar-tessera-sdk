@@ -1,0 +1,76 @@
+{
+  "plan_id": "nisar-tessera-analysis-plan",
+  "version": 2,
+  "plan_mode": "versioned_evolving_plan",
+  "plan_mode_note": "This plan is allowed to change as the study learns. Every change is a new version with a date, a reason, and a record of which results were already known. Each report binds to the exact plan file by SHA-256. It is not an external pre-registration.",
+  "alpha": 0.05,
+  "multiple_testing_correction": "holm_bonferroni_within_each_primary_family",
+  "test_statistic": "equal_weight_cluster_mean_difference_with_exact_or_monte_carlo_two_sided_sign_flip",
+  "min_confirmatory_blocks": 8,
+  "primary_families": {
+    "H1_nisar_added_value": {
+      "question": "Does adding real 2026 NISAR L-band features (learned sidecar) to frozen TESSERA v2.0 embeddings improve out-of-sample results?",
+      "tests": [
+        "RQ1_monsoon/monsoon_s1only_plus_sidecar_vs_s1only",
+        "RQ1_monsoon/monsoon_le1s2_plus_sidecar_vs_le1s2",
+        "RQ2_gedi_agbd/gedi_agbd_L_plus_sidecar_vs_L",
+        "RQ2_gedi_rh100/gedi_rh100_L_plus_sidecar_vs_L",
+        "RQ3_uscrn/uscrn_ubrmse_gcov_tessera_sidecar_vs_static_tessera",
+        "RQ3_uscrn/uscrn_rmse_gcov_tessera_sidecar_vs_gcov_only"
+      ]
+    },
+    "H2_learned_sidecar_vs_cheap_stats": {
+      "question": "Is the trained 32-D NISAR sidecar better than the zero-training 12-D NISAR summary when each is appended to the same TESSERA v2.0 embedding? Two-sided: either may win.",
+      "tests": [
+        "RQ1_monsoon/monsoon_s1only_sidecar_vs_stats",
+        "RQ2_gedi_agbd/gedi_agbd_sidecar_vs_stats",
+        "RQ3_uscrn/uscrn_rmse_sidecar_vs_stats_given_gcov_tessera",
+        "RQ4_jrc/full2026_L_plus_sidecar_vs_L_plus_stats"
+      ]
+    }
+  },
+  "declared_secondary": {
+    "site_identity_tile_centring": {
+      "question": "Do appended NISAR features act as a site-identity shortcut? Subtract each tile's mean NISAR feature vector (computed on label-blind uniform-pool pixels only) before concatenation, and compare against the uncentred version. A gain from centring supports the shortcut hypothesis. Centring also removes real between-tile signal, so this is a diagnostic, not a replacement model.",
+      "scope": "India regimes only; USCRN is excluded because leave-one-station-out already removes the station offset from training",
+      "tests": [
+        "SITE_ID_full2026_worldcover/L_plus_sidecar_tilecentred_vs_L_plus_sidecar",
+        "SITE_ID_full2026_worldcover/L_plus_stats_tilecentred_vs_L_plus_stats",
+        "SITE_ID_monsoon_s1only/L_plus_sidecar_tilecentred_vs_L_plus_sidecar",
+        "SITE_ID_monsoon_s1only/L_plus_stats_tilecentred_vs_L_plus_stats",
+        "SITE_ID_jrc/L_plus_sidecar_tilecentred_vs_L_plus_sidecar",
+        "SITE_ID_jrc/L_plus_stats_tilecentred_vs_L_plus_stats",
+        "SITE_ID_gedi_agbd/L_plus_sidecar_tilecentred_vs_L_plus_sidecar",
+        "SITE_ID_gedi_agbd/L_plus_stats_tilecentred_vs_L_plus_stats"
+      ],
+      "descriptive_only": [
+        "SITE_ID_agrifieldnet: macro-F1 with tile-centred features (2 test clusters, no inference)"
+      ]
+    }
+  },
+  "cost_ledger": {
+    "question": "What does it cost to add NISAR features for one tile or station?",
+    "measured_per_site": [
+      "HTTP response bytes received through Python requests, split by provider (NASA Earthdata/ASF, NOAA, Planetary Computer, other)",
+      "GDAL/libcurl network bytes for cloud-optimised GeoTIFF reads when the GDAL network statistics API is available",
+      "process CPU seconds (user + system) and wall-clock seconds",
+      "stored shard bytes on disk"
+    ],
+    "applies_to": "shards built after plan version 2; Wave-1 shards were built before the ledger existed and are reported as not measured"
+  },
+  "amendments": [
+    {
+      "version": 1,
+      "date_utc": "2026-12-23",
+      "summary": "Original six-test H1 family, defined inside the evaluator during Wave-1 development.",
+      "results_known_at_amendment": "partial Wave-1 development runs"
+    },
+    {
+      "version": 2,
+      "date_utc": "2026-12-24",
+      "summary": "Moved the primary-test definition into this file. Added H2 (learned sidecar vs cheap stats, 4 tests, separate Holm family), the site-identity tile-centring diagnostic (8 declared secondary tests), and the per-site cost ledger.",
+      "reason": "Wave-1 showed that the zero-training 12-D summary matches or beats the trained sidecar in 3 of 4 regimes, and three results suggest a site-identity shortcut. For a low-cost standard, the sidecar-vs-stats question is decision-relevant and must be tested directly.",
+      "results_known_at_amendment": "full Wave-1 results (20 India tiles, 8 USCRN stations). Wave-2 and Wave-3 sites were not yet ingested."
+    }
+  ]
+}

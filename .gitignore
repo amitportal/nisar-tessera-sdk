@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Local runtime caches, secrets, and quarantine folders
+.local/
+.env
+.env.*
+*.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+
+# Standard quarantine / context-isolation directories
+.quarantine/
+quarantine/
+.legacy/
+legacy/
+.archive/
+archive/
+.scratch/
+.private/
+nppBackup/
+*:Zone.Identifier
+*_NO_AI_EDIT*
+*_HUMAN_ONLY*
+
+# Large raw satellite granules and local shard caches (cached outside tracked git tree)
+*.h5
+*.hdf5
+*.nc
+*.npz
+*.zarr/
+raw_cache/
+nisar_cache/
+tessera_npy_cache/
+*.internal/
+
+# Local paper drafts, release staging, and internal manuscript builders (published via EarthArXiv DOI, not GitHub)
+paper/
+releases/
+build_*.py
+scripts/build_*.py
+scripts/verify_eartharxiv_atbd_release.py

@@ -1,0 +1,13 @@
+{
+  "schema": "nisar_tessera_ssl_checkpoint_provenance_receipt_v1",
+  "version": "0.4.0",
+  "exported_checkpoint_relpath": "models/v0.4.0/nisar_sidecar_v040.safetensors",
+  "exported_checkpoint_sha256": "83717280c0a8d997aa7ac041b4d13bd0b540b67e640de73715a2bee3c711702d",
+  "training_time_sidecar_model_file_sha256": "734add708a586e5c5270f9e30a03cca92b57c336dd305e0c8b91e896f70a9606",
+  "training_time_sidecar_trainer_file_sha256": "31d722dc8ef5d350681b491062b9c6eb603e6cea3cedb92a435b565f8b91317b",
+  "pre_migration_validation_report_sha256": "37da606c49f04b79d3dc866a4435ce2f90b1b3bf774a6b7e3b7183aed142248a",
+  "ssl_training_code_sha256": "3994acd860b0476865fbfc2e8850a2d416ee6b914c268f22ebf14493c24ef35f",
+  "ssl_training_code_scope": "ast_source_of_ssl_training_functions_in_sidecar_trainer_py_plus_full_sidecar_py",
+  "migrated_utc": "2026-12-24T10:25:00Z",
+  "note": "Computed while src/nisar_tessera/sidecar_trainer.py had whole-file SHA-256 31d722dc8ef5d350681b491062b9c6eb603e6cea3cedb92a435b565f8b91317b matching the live Stage-1 training report 37da606c49f04b79d3dc866a4435ce2f90b1b3bf774a6b7e3b7183aed142248a, prior to evaluation-only Analysis Plan v2 edits."
+}

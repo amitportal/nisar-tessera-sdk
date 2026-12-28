@@ -1,0 +1,171 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""NISAR-TESSERA SDK (`v0.4.0`): Byte-Range 2026 NASA-ISRO NISAR L-Band SAR Streaming,
+Zero-Training `NISAR_Stats_12D`, `NISAR_Sidecar_32D`, and `.geoplugin.json` Producer Bridge.
+
+Author: Amit Kumar <k.a.m.i.t@protonmail.com>
+"""
+
+from __future__ import annotations
+
+__version__ = "0.4.0"
+__license__ = "AGPL-3.0-or-later"
+
+from .constants import (
+    MATRYOSHKA_DIMS,
+    NISAR_LSAR_FREQA_GHZ,
+    NISAR_LSAR_FREQA_WAVELENGTH_CM,
+    NISAR_LSAR_FREQB_GHZ,
+    NISAR_LSAR_FREQB_WAVELENGTH_CM,
+    NISAR_LSAR_NOMINAL_FREQ_GHZ,
+    NISAR_LSAR_NOMINAL_WAVELENGTH_CM,
+    NISAR_NOMINAL_INCIDENCE_DEG,
+    NISAR_SSAR_FREQ_GHZ,
+    NISAR_SSAR_WAVELENGTH_CM,
+    SENTINEL1_CSAR_FREQ_GHZ,
+    SENTINEL1_CSAR_WAVELENGTH_CM,
+    freq_ghz_to_wavelength_cm,
+    wavelength_cm_to_freq_ghz,
+)
+from .geoplugin_bridge import (
+    GEOPLUGIN_SPEC_VERSION,
+    NISAR_STATS_12D_NAMES,
+    NISAR_STATS_12D_UNITS,
+    NISAR_STATS_12D_VALIDITY_INDICES,
+    build_nisar_stats12_geoplugin_manifest,
+    export_nisar_stats12_cog_and_manifest,
+    validate_utm_10m_snapped_grid,
+    write_nisar_stats12_geoplugin_manifest,
+)
+from .geotessera_bridge import (
+    estimate_tile_storage_bytes,
+    export_aligned_sidecar_for_geotessera_tiff,
+    read_geotessera_tile,
+    slice_matryoshka_embedding,
+    write_geotessera_tile,
+)
+from .governor import AdaptiveHardwareGovernor, GovernorConfig, SystemTelemetry
+from .io_nisar import (
+    build_utm_10m_tile_grid,
+    dequantize_tessera_tile,
+    exact_four_neighbor_valid_mask,
+    load_earthdata_credentials,
+    quantize_embeddings_int8,
+    search_cmr_nisar_granules,
+    slice_remote_gcov_to_grid,
+    slice_remote_gunw_coherence_to_grid,
+    slice_remote_sme2_point_value,
+    valid_masked_spatial_anomaly_2d,
+)
+from .nisar_2026_streamer import (
+    AGRIFIELDNET_CROP_NAMES,
+    Nisar2026StudyStreamer,
+    SCHEMA_VERSION_V040,
+    T_MAX_GCOV,
+)
+from .sidecar import (
+    CrossModalAlignmentHead,
+    MaskedPassReconHead,
+    NisarSidecarConfig,
+    NisarSidecarEncoder,
+    SIDECAR_MATRYOSHKA_DIMS,
+    compute_nisar_summary_stats_12d,
+    matryoshka_sidecar_barlow_twins_loss,
+    quantize_sidecar_int8_roundtrip,
+    vicreg_decorrelation_loss,
+)
+from .sidecar_catalog import (
+    GLOBAL_12_USCRN_SITES,
+    INDIA_36_SITES,
+    IndiaSiteSpec,
+    UscrnSiteSpec,
+    get_wave_india_sites,
+    get_wave_uscrn_sites,
+    validate_catalog_disjointness,
+)
+from .sidecar_trainer import (
+    MIN_CONFIRMATORY_BLOCKS,
+    NISAR_STRICT_SSL_KEYS,
+    NisarSidecarTrainerAndEvaluator,
+    apply_holm_bonferroni,
+    apply_temporal_pass_mask,
+    paired_spatial_cluster_inference,
+    split_disjoint_temporal_views,
+)
+from .tessera_v2_bridge import (
+    EXPECTED_V2_STUDENT_SHA256,
+    enforce_joint_s1_pol_pair,
+)
+
+__all__ = [
+    "__version__",
+    "__license__",
+    "MATRYOSHKA_DIMS",
+    "SIDECAR_MATRYOSHKA_DIMS",
+    "SENTINEL1_CSAR_FREQ_GHZ",
+    "SENTINEL1_CSAR_WAVELENGTH_CM",
+    "NISAR_SSAR_FREQ_GHZ",
+    "NISAR_SSAR_WAVELENGTH_CM",
+    "NISAR_LSAR_NOMINAL_FREQ_GHZ",
+    "NISAR_LSAR_NOMINAL_WAVELENGTH_CM",
+    "NISAR_LSAR_FREQA_GHZ",
+    "NISAR_LSAR_FREQA_WAVELENGTH_CM",
+    "NISAR_LSAR_FREQB_GHZ",
+    "NISAR_LSAR_FREQB_WAVELENGTH_CM",
+    "NISAR_NOMINAL_INCIDENCE_DEG",
+    "freq_ghz_to_wavelength_cm",
+    "wavelength_cm_to_freq_ghz",
+    "GEOPLUGIN_SPEC_VERSION",
+    "NISAR_STATS_12D_NAMES",
+    "NISAR_STATS_12D_UNITS",
+    "NISAR_STATS_12D_VALIDITY_INDICES",
+    "validate_utm_10m_snapped_grid",
+    "build_nisar_stats12_geoplugin_manifest",
+    "write_nisar_stats12_geoplugin_manifest",
+    "export_nisar_stats12_cog_and_manifest",
+    "AdaptiveHardwareGovernor",
+    "GovernorConfig",
+    "SystemTelemetry",
+    "build_utm_10m_tile_grid",
+    "dequantize_tessera_tile",
+    "exact_four_neighbor_valid_mask",
+    "load_earthdata_credentials",
+    "quantize_embeddings_int8",
+    "search_cmr_nisar_granules",
+    "slice_remote_gcov_to_grid",
+    "slice_remote_gunw_coherence_to_grid",
+    "slice_remote_sme2_point_value",
+    "valid_masked_spatial_anomaly_2d",
+    "slice_matryoshka_embedding",
+    "read_geotessera_tile",
+    "write_geotessera_tile",
+    "export_aligned_sidecar_for_geotessera_tiff",
+    "estimate_tile_storage_bytes",
+    "NisarSidecarConfig",
+    "NisarSidecarEncoder",
+    "MaskedPassReconHead",
+    "CrossModalAlignmentHead",
+    "compute_nisar_summary_stats_12d",
+    "matryoshka_sidecar_barlow_twins_loss",
+    "quantize_sidecar_int8_roundtrip",
+    "vicreg_decorrelation_loss",
+    "IndiaSiteSpec",
+    "UscrnSiteSpec",
+    "INDIA_36_SITES",
+    "GLOBAL_12_USCRN_SITES",
+    "get_wave_india_sites",
+    "get_wave_uscrn_sites",
+    "validate_catalog_disjointness",
+    "SCHEMA_VERSION_V040",
+    "T_MAX_GCOV",
+    "AGRIFIELDNET_CROP_NAMES",
+    "Nisar2026StudyStreamer",
+    "MIN_CONFIRMATORY_BLOCKS",
+    "NISAR_STRICT_SSL_KEYS",
+    "NisarSidecarTrainerAndEvaluator",
+    "paired_spatial_cluster_inference",
+    "apply_holm_bonferroni",
+    "apply_temporal_pass_mask",
+    "split_disjoint_temporal_views",
+    "EXPECTED_V2_STUDENT_SHA256",
+    "enforce_joint_s1_pol_pair",
+]
