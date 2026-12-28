@@ -23,9 +23,11 @@ from __future__ import annotations
 
 import gc
 import hashlib
+import inspect
 import json
 import math
 import time
+import warnings
 from pathlib import Path
 from typing import Any, Callable
 
@@ -458,6 +460,13 @@ def split_disjoint_temporal_views(
     return (sa, ma, ga), (sb, mb, gb)
 
 
+_LR_HAS_ALPHA = "alpha" in inspect.signature(LogisticRegression).parameters
+
+
+def _lr_reg_kw(c_val: float) -> dict[str, float]:
+    return {"alpha": 1.0 / float(c_val)} if _LR_HAS_ALPHA else {"C": float(c_val)}
+
+
 def _fit_predict_multiclass(
     x_tr: np.ndarray, y_tr: np.ndarray, x_te: np.ndarray, y_te: np.ndarray, fixed_labels: list[int]
 ) -> tuple[dict[str, Any], np.ndarray | None, np.ndarray | None]:
@@ -469,7 +478,9 @@ def _fit_predict_multiclass(
         sc = StandardScaler()
         xtr_s = sc.fit_transform(xtr64)
         xte_s = sc.transform(xte64)
-        clf = LogisticRegression(C=1.5, solver="lbfgs", max_iter=5000, tol=1e-4, class_weight="balanced", random_state=42)
+        clf = LogisticRegression(
+            **_lr_reg_kw(1.5), solver="lbfgs", max_iter=5000, tol=1e-4, class_weight="balanced", random_state=42
+        )
         clf.fit(xtr_s, y_tr)
         max_iter_used = int(np.max(clf.n_iter_))
         converged = bool(max_iter_used < int(clf.max_iter))
@@ -948,7 +959,13 @@ class NisarSidecarTrainerAndEvaluator:
             has_m = np.any(in_m, axis=1)
             sm = np.where(in_m[:, :, None], seq, 0.0).astype(np.float32)
             mm = np.where(in_m[:, :, None], meta, 0.0).astype(np.float32)
-            stats_m = compute_nisar_summary_stats_12d(sm, mm, gunw_mon)
+            with warnings.catch_warnings():
+                warnings.filterwarnings(
+                    "ignore",
+                    message="Mean of empty slice|Degrees of freedom <= 0 for slice",
+                    category=RuntimeWarning,
+                )
+                stats_m = compute_nisar_summary_stats_12d(sm, mm, gunw_mon)
             emb_m = self.encode_sidecar_cpu_deterministic(encoder, sm, mm, gunw_mon)
             return stats_m, emb_m, has_m
 
